@@ -1,0 +1,250 @@
+.partnerships-page {
+  padding-top: 90px;
+}
+
+/* Partnerships Hero */
+.partnerships-hero {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  background-image: url('https://images.pexels.com/photos/259280/pexels-photo-259280.jpeg?auto=compress&cs=tinysrgb&w=1200');
+  background-size: cover;
+  background-position: center;
+  padding: var(--spacing-giant) 0;
+}
+
+.partnerships-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 69, 52, 0.85) 0%, rgba(45, 80, 22, 0.85) 100%);
+}
+
+.partnerships-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+}
+
+.partnerships-hero-content h1 {
+  color: white;
+  margin-bottom: var(--spacing-medium);
+}
+
+.partnerships-hero-content .body-large {
+  color: white;
+  opacity: 0.95;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Intro Section */
+.partnerships-intro {
+  background: white;
+}
+
+.partnerships-intro-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.partnerships-intro-content h2 {
+  margin-bottom: var(--spacing-medium);
+}
+
+.partnerships-intro-content p {
+  margin-bottom: var(--spacing-medium);
+}
+
+/* Partner Categories */
+.partner-categories {
+  background: var(--bg-subtle);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-large);
+  margin-top: var(--spacing-xl);
+}
+
+.category-card {
+  background: white;
+  border-radius: 24px;
+  padding: var(--spacing-large);
+  box-shadow: 0 4px 12px rgba(0, 69, 52, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+}
+
+.category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--light-green) 0%, var(--natural-green) 100%);
+  border-radius: 50%;
+  color: white;
+  margin-bottom: var(--spacing-medium);
+}
+
+.category-card h3 {
+  margin-bottom: var(--spacing-small);
+}
+
+.category-description {
+  margin-bottom: var(--spacing-medium);
+  color: var(--text-secondary);
+}
+
+.category-examples {
+  margin-top: var(--spacing-medium);
+  padding-top: var(--spacing-medium);
+  border-top: 2px solid var(--border-light);
+}
+
+.examples-list {
+  list-style: none;
+  padding: 0;
+}
+
+.examples-list li {
+  padding: 6px 0;
+  padding-left: 20px;
+  position: relative;
+  color: var(--text-light);
+}
+
+.examples-list li:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  background: var(--natural-green);
+  border-radius: 50%;
+}
+
+/* Collaboration Areas */
+.collaboration-areas {
+  background: white;
+}
+
+.collaboration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-large);
+  margin-top: var(--spacing-xl);
+}
+
+.collaboration-card {
+  padding: var(--spacing-large);
+  background: var(--bg-card);
+  border-radius: 20px;
+  border-left: 4px solid var(--natural-green);
+  box-shadow: 0 2px 8px rgba(0, 69, 52, 0.1);
+}
+
+.collaboration-bullet {
+  width: 12px;
+  height: 12px;
+  background: var(--earth-brown);
+  border-radius: 50%;
+  margin-bottom: var(--spacing-small);
+}
+
+.collaboration-card h4 {
+  margin-bottom: var(--spacing-small);
+}
+
+/* Partner CTA */
+.partner-cta {
+  background: var(--bg-section);
+}
+
+.partner-cta-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.partner-cta-content h2 {
+  margin-bottom: var(--spacing-medium);
+}
+
+.partner-cta-content > .body-large {
+  margin-bottom: var(--spacing-xl);
+}
+
+.partner-benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-large);
+  margin: var(--spacing-xl) 0;
+}
+
+.benefit-item {
+  background: white;
+  padding: var(--spacing-large);
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 69, 52, 0.1);
+}
+
+.benefit-item h4 {
+  margin-bottom: var(--spacing-small);
+  color: var(--natural-green);
+}
+
+.partner-cta-buttons {
+  display: flex;
+  gap: var(--spacing-medium);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: var(--spacing-xl);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 781px) {
+  .partnerships-page {
+    padding-top: 70px;
+  }
+  
+  .partnerships-hero {
+    min-height: 300px;
+  }
+  
+  .collaboration-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .partner-benefits {
+    grid-template-columns: 1fr;
+  }
+  
+  .partner-cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .partner-cta-buttons .btn-primary,
+  .partner-cta-buttons .btn-secondary {
+    width: 100%;
+    max-width: 300px;
+  }
+}
