@@ -10,12 +10,12 @@ const Footer = () => {
         <div className="footer-content">
           <div className="footer-section">
             <div className="footer-logo">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_1c926f33-4a55-4a0f-9779-b233d2342cee/artifacts/kgs780bj_NFSF_Logo_00.png" 
-                alt="NFSF Logo" 
-                className="footer-logo-img"
-              />
-              <h3>Nature and Farmer Sustainability Trust</h3>
+              <img
+                src="https://customer-assets.emergentagent.com/job_1c926f33-4a55-4a0f-9779-b233d2342cee/artifacts/kgs780bj_NFSF_Logo_00.png"
+                alt="NFSF Logo"
+                className="footer-logo-img" />
+
+              <h3>Nature and Farmer Sustainability Foundation</h3>
             </div>
             <p className="footer-tagline">
               <Leaf className="inline-icon" size={18} />
@@ -83,8 +83,8 @@ const Footer = () => {
           </p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 };
 
 export default Footer;
