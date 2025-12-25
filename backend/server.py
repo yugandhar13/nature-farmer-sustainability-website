@@ -134,6 +134,79 @@ async def get_status_checks():
     
     return status_checks
 
+
+# Donation Routes
+@api_router.post("/donations", response_model=Donation)
+async def create_donation(donation_input: DonationCreate):
+    try:
+        # Convert amount to float
+        amount_float = float(donation_input.amount)
+        
+        # Create donation object
+        donation_data = donation_input.model_dump()
+        donation_data['amount'] = amount_float
+        donation_obj = Donation(**donation_data)
+        
+        # Convert to dict and serialize datetime to ISO string for MongoDB
+        doc = donation_obj.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        
+        # Save to database
+        await db.donations.insert_one(doc)
+        
+        logger.info(f"Donation created: {donation_obj.id} - Amount: ₹{amount_float}")
+        return donation_obj
+    except Exception as e:
+        logger.error(f"Error creating donation: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to save donation information")
+
+
+@api_router.get("/donations", response_model=List[Donation])
+async def get_donations():
+    """Admin endpoint to view all donations"""
+    donations = await db.donations.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    
+    # Convert ISO string timestamps back to datetime objects
+    for donation in donations:
+        if isinstance(donation['created_at'], str):
+            donation['created_at'] = datetime.fromisoformat(donation['created_at'])
+    
+    return donations
+
+
+# Contact Routes
+@api_router.post("/contact", response_model=Contact)
+async def create_contact(contact_input: ContactCreate):
+    try:
+        # Create contact object
+        contact_obj = Contact(**contact_input.model_dump())
+        
+        # Convert to dict and serialize datetime to ISO string for MongoDB
+        doc = contact_obj.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        
+        # Save to database
+        await db.contacts.insert_one(doc)
+        
+        logger.info(f"Contact form submitted: {contact_obj.id} - Subject: {contact_obj.subject}")
+        return contact_obj
+    except Exception as e:
+        logger.error(f"Error creating contact: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to save contact information")
+
+
+@api_router.get("/contacts", response_model=List[Contact])
+async def get_contacts():
+    """Admin endpoint to view all contact submissions"""
+    contacts = await db.contacts.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    
+    # Convert ISO string timestamps back to datetime objects
+    for contact in contacts:
+        if isinstance(contact['created_at'], str):
+            contact['created_at'] = datetime.fromisoformat(contact['created_at'])
+    
+    return contacts
+
 # Include the router in the main app
 app.include_router(api_router)
 
