@@ -38,6 +38,73 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+
+# Donation Models
+class DonationCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str
+    amount: str
+    
+    @validator('phone')
+    def validate_phone(cls, v):
+        # Remove any spaces, dashes, or plus signs
+        cleaned = re.sub(r'[\s\-\+]', '', v)
+        if len(cleaned) < 10:
+            raise ValueError('Phone number must be at least 10 digits')
+        return cleaned
+    
+    @validator('amount')
+    def validate_amount(cls, v):
+        try:
+            amount_float = float(v)
+            if amount_float < 100:
+                raise ValueError('Minimum donation amount is ₹100')
+            return v
+        except ValueError:
+            raise ValueError('Invalid amount format')
+
+class Donation(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: str
+    amount: float
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    status: str = "pending"
+
+
+# Contact Models
+class ContactCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: Optional[str] = ""
+    subject: str
+    message: str
+    
+    @validator('phone')
+    def validate_phone(cls, v):
+        if v and len(v) > 0:
+            cleaned = re.sub(r'[\s\-\+]', '', v)
+            if len(cleaned) < 10:
+                raise ValueError('Phone number must be at least 10 digits')
+            return cleaned
+        return v
+
+class Contact(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: str
+    subject: str
+    message: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    status: str = "new"
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
